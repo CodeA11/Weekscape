@@ -157,7 +157,7 @@ struct CardView: View {
             Group {
                 if let img = picture { Image(nsImage: img).resizable().aspectRatio(contentMode: .fill) } else { Color.black }
             }
-            .frame(width: 150, height: 178).clipShape(RoundedRectangle(cornerRadius: 14))
+            .frame(width: 130, height: 178).clipShape(RoundedRectangle(cornerRadius: 14))
             VStack(alignment: .leading, spacing: 6) {
                 Text(part.name).font(.system(size: 18, weight: .semibold))
                 Text("\(part.price) · \(part.platforms)").foregroundStyle(.secondary)
@@ -181,12 +181,12 @@ struct CardView: View {
         } else if model.unlocked(part) {
             HStack {
                 Button(Installer.installed(part) ? "Install again" : "Install") { model.install(part) }.buttonStyle(.borderedProminent)
-                if Installer.installed(part) && part.id == "lockscreen" { Button("Open pictures") { NSWorkspace.shared.open(Installer.folder(part)) } }
+                if Installer.installed(part) && part.id == "lockscreen" { Button("Open") { NSWorkspace.shared.open(Installer.folder(part)) } }
             }
         } else {
             HStack {
                 Button("Buy · \(part.price)") { NSWorkspace.shared.open(URL(string: part.gumroad)!) }.buttonStyle(.borderedProminent)
-                Button("I have a licence key") { asking = true }
+                Button("Enter key") { asking = true }.help("Enter the licence key from your Gumroad receipt")
             }
         }
     }
