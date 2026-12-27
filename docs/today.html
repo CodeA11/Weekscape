@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Weekscape. Designed and made by Arham Shah. © 2026 Arham Shah. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="author" content="Arham Shah"><meta name="copyright" content="© 2026 Arham Shah"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today's lock screen · Weekscape</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;margin:0}
+body{background:#050506;color:#fff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;padding:28px 18px 60px;display:flex;flex-direction:column;align-items:center;gap:18px}
+h1{font-size:26px;letter-spacing:-.02em}p{color:rgba(255,255,255,.7);max-width:560px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+button,select{font:inherit;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#fff;color:#000}
+#save{background:#fff;color:#000;font-weight:600;padding:12px 24px}
+canvas{max-width:min(92vw,900px);max-height:62vh;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 20px 60px rgba(0,0,0,.6)}
+small{color:rgba(255,255,255,.5)}
+</style></head><body>
+<h1>Today's lock screen</h1>
+<p>Today's date in the Weekscape digits. Pick your device and colour, then save the picture and set it as your lock screen.</p>
+<div class="row" id="devices"></div>
+<div class="row" id="colours"></div>
+<canvas id="c" aria-label="Lock screen preview"></canvas>
+<button id="save">Save picture</button>
+<small id="how"></small>
+<script>
+// Designed and made by Arham Shah. Draws on a canvas with the wallpaper's own digit paths; nothing is uploaded.
+const P={0:"M 20 50 C 20 33.431 33.431 20 50 20 C 66.569 20 80 33.431 80 50 L 80 112 C 80 128.569 66.569 142 50 142 C 33.431 142 20 128.569 20 112 Z",1:"M 20 36.8 L 48 20 L 48 142",2:"M 20 50 C 20 33.431 33.431 20 50 20 C 66.569 20 80 33.431 80 50 C 80 87.1 20 95.64 20 142 L 80 142",3:"M 20 44.4 C 22.902 28.94 37.331 18.366 53.008 20.211 C 68.684 22.055 80.244 35.688 79.451 51.396 C 78.658 67.104 65.783 79.512 50 79.78 C 65.63 80.163 78.356 92.928 79.244 109.114 C 80.132 125.301 68.884 139.481 53.397 141.699 C 37.91 143.917 23.376 133.43 20 117.6",4:"M 33.6 20 L 20 95.64 L 80 95.64 M 72 56.6 L 72 142",5:"M 80 20 L 20 20 L 20 72.46 C 60 66.767 80 78.967 80 109.06 C 80 127.252 66.569 142 50 142 C 32.667 142 22.667 139.153 20 133.46",6:"M 76 20 C 38.667 36.267 20 66.933 20 112 C 20 128.569 33.431 142 50 142 C 66.569 142 80 128.569 80 112 L 80 109.78 C 80 93.211 66.569 79.78 50 79.78 C 33.431 79.78 20 93.211 20 109.78",7:"M 20 20 L 80 20 C 60 56.6 48.667 97.267 46 142",8:"M 50 20 C 66.569 20 80 33.382 80 49.89 C 80 66.398 66.569 79.78 50 79.78 C 33.431 79.78 20 66.398 20 49.89 C 20 33.382 33.431 20 50 20 M 50 79.78 C 66.569 79.78 80 93.708 80 110.89 C 80 128.072 66.569 142 50 142 C 33.431 142 20 128.072 20 110.89 C 20 93.708 33.431 79.78 50 79.78",9:"M 24 142 C 61.333 125.733 80 95.067 80 50 C 80 33.431 66.569 20 50 20 C 33.431 20 20 33.431 20 50 L 20 49.78 C 20 66.349 33.431 79.78 50 79.78 C 66.569 79.78 80 66.349 80 49.78"};
+const PAL={Grey:["#e2e2e6","#9c9ca4","#c4c4ca","#7d7d86"],Candy:["#ff8fb1","#ffb36b","#ffe066","#c79bff"],Ocean:["#5ec8ff","#3f7cff","#47e0c4","#8fb4ff"],Sunset:["#ff6a52","#ff9e45","#ffcf5a","#ff5fa2"]};
+const DEV={iPhone:[1179,2556,"On iPhone: open the saved picture in Photos, tap Share, then Use as Wallpaper."],iPad:[2048,2732,"On iPad: open the saved picture in Photos, tap Share, then Use as Wallpaper."],Mac:[2880,1864,"On a Mac: System Settings › Wallpaper › Add Photo. The lock screen uses your desktop wallpaper."],Windows:[2560,1440,"On Windows: Settings › Personalisation › Lock screen › Picture › Browse photos."]};
+const TILT=[-5,4,-3,6],LIFT=[-.03,.025,-.02,.03];
+const guess=/iPhone|Android.*Mobile/.test(navigator.userAgent)?"iPhone":/iPad|Macintosh.*Mobile/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))?"iPad":/Win/.test(navigator.platform)?"Windows":"Mac";
+let dev=guess,col="Grey";
+const $=id=>document.getElementById(id),cv=$("c"),x=cv.getContext("2d");
+function chips(el,list,get,set){el.innerHTML=list.map(n=>`<button aria-pressed="${n===get()}">${n}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;set(b.textContent);chips(el,list,get,set);draw()}}
+function waves(W,H){const s=Math.max(W/1600,H/1000),ox=(W-1600*s)/2,oy=(H-1000*s)/2;x.fillStyle="#050506";x.fillRect(0,0,W,H);
+ const ds=["M-60 210C420 40 820 420 1700 60V1100H-60z","M-60 430C460 230 900 640 1700 240V1100H-60z","M-60 650C500 440 980 860 1700 450V1100H-60z","M-60 860C540 660 1040 1060 1700 680V1100H-60z"];
+ x.save();x.translate(ox,oy);x.scale(s,s);const yTop=[60,240,450,680];
+ ds.forEach((d,i)=>{const g=x.createLinearGradient(-60,yTop[i],-60+880,1100);g.addColorStop(0,"#1d2027");g.addColorStop(.55,"#0a0a0c");g.addColorStop(1,"#0a0a0c");x.fillStyle=g;x.fill(new Path2D(d))});x.restore()}
+function digits(t,cx,top,h,pal){const sc=h/162,w=100*sc,ws=[...t].map(c=>c==="1"?68*sc:w),tot=ws.reduce((a,b)=>a+b,0)-w*.14*(t.length-1);let px=cx-tot/2;
+ [...t].forEach((c,k)=>{const cw=ws[k];x.save();x.translate(px+cw/2,top+h/2+LIFT[k%4]*h);x.rotate(TILT[k%4]*Math.PI/180);x.translate(-cw/2,-h/2);x.scale(sc,sc);
+  x.lineWidth=40;x.lineCap=x.lineJoin="round";x.globalAlpha=.8;x.strokeStyle=pal[k%4];x.stroke(new Path2D(P[c]));x.restore();px+=cw-w*.14})}
+function draw(){const[W,H]=DEV[dev];cv.width=W;cv.height=H;waves(W,H);const pal=PAL[col],n=new Date(),port=H>W,u=Math.min(W,H);
+ const g=x.createRadialGradient(W/2,H,0,W/2,H,Math.max(W,H)*.8);g.addColorStop(0,pal[1]+"29");g.addColorStop(1,pal[1]+"00");x.fillStyle=g;x.fillRect(0,0,W,H);
+ const day=String(n.getDate()),h=u*(port?.5:.42),top=port?H*.5:H-h-H*.2;digits(day,W/2,top,h,pal);
+ x.globalAlpha=.92;x.fillStyle="#fff";x.textAlign="center";x.font=`600 ${Math.round(u*.05)}px -apple-system,"Segoe UI",Inter,Arial,sans-serif`;
+ x.fillText(n.toLocaleDateString(undefined,{weekday:"long"})+" · "+n.toLocaleDateString(undefined,{month:"long"}),W/2,top+h+u*.09);x.globalAlpha=1;x.globalAlpha=.28;x.font=`500 ${Math.round(u*.016)}px -apple-system,"Segoe UI",Inter,Arial,sans-serif`;x.fillText("Weekscape by Arham Shah",W/2,H-u*.04);x.globalAlpha=1;$("how").textContent=DEV[dev][2]}
+chips($("devices"),Object.keys(DEV),()=>dev,v=>dev=v);chips($("colours"),Object.keys(PAL),()=>col,v=>col=v);
+$("save").onclick=()=>{cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`weekscape-${new Date().toISOString().slice(0,10)}-${col.toLowerCase()}-${dev.toLowerCase()}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/png")};
+draw();
+</script></body></html>

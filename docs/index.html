@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<!-- Weekscape. Designed and made by Arham Shah. © 2026 Arham Shah. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="author" content="Arham Shah"><meta name="copyright" content="© 2026 Arham Shah"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weekscape</title>
+<meta name="claude:search" content="Website for Weekscape, a set of four liquid glass calendar tools: a Mac desktop calendar wallpaper, a floating digit clock screen saver and widgets for Mac and Windows, and free lock screen pictures for every device. Product pages with device pictures, a live clock to try, prices with Gumroad buy buttons, install steps, questions and privacy.">
+<style>
+:root{color-scheme:dark;--bg:#050506;--ink:#f4f4f6;--dim:rgba(244,244,246,.58);--line:rgba(255,255,255,.12);--panel:rgba(15,15,18,.72)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+nav b{font-weight:800;font-size:20px;letter-spacing:-.02em}
+nav div{display:flex;flex-wrap:wrap;justify-content:flex-end}
+nav a{font-weight:600;text-decoration:none;color:var(--dim);padding:10px 14px;border-radius:22px}
+nav a:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.spon{display:inline-flex;align-items:center;gap:7px;box-shadow:inset 0 0 0 1px var(--line);margin-left:6px}.spon svg{width:15px;height:15px;fill:#ff6a8a}
+.hero{text-align:center;padding:2vh 0 40px}
+#clock{width:min(100%,1100px);margin:3vh auto 0}
+@media (max-width:700px){#clock{width:86%}}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:5vh 0 12px}
+.lede{font-size:18px;color:var(--dim);margin:0 auto 28px;max-width:34em}
+.dl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.dl button,.chips button{font:inherit;cursor:pointer;border:0}
+.dl button{height:52px;padding:0 26px;border-radius:26px;font-weight:700;font-size:16px;background:rgba(255,255,255,.12);color:var(--ink);display:flex;align-items:center;gap:10px}
+.dl button.main{background:var(--ink);color:#000}
+.dl a.btn{height:52px;padding:0 26px;border-radius:26px;font-weight:700;font-size:16px;background:rgba(255,255,255,.12);color:var(--ink);display:flex;align-items:center;gap:10px;text-decoration:none}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.price{display:flex;flex-direction:column;gap:6px}.price .dl{justify-content:flex-start;margin-top:auto;padding-top:12px}
+.price big{font-size:34px;font-weight:800;letter-spacing:-.02em}.price big small{font-size:15px;font-weight:600;color:var(--dim);margin-left:6px}
+.price p{margin:0;color:var(--dim)}.price.best{box-shadow:inset 0 0 0 2px var(--ink)}
+.price .tag{align-self:flex-start;font-size:12px;font-weight:800;padding:4px 10px;border-radius:12px;background:var(--ink);color:#000}
+.other{margin-top:28px;padding:18px 22px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line)}.other b{display:block;margin-bottom:6px}.other ul{margin:0;padding-left:20px;color:var(--dim)}.other li{margin:4px 0}.other a,.linkish{color:var(--ink);font:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.stills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.stills img{width:100%;height:auto;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.stills figcaption{font-size:13px;color:var(--dim);text-align:center;margin-top:6px}
+.dl button:hover{filter:brightness(1.12)}
+.dl svg{width:18px;height:18px;fill:currentColor}
+#note{min-height:24px;margin:14px 0 0;color:var(--dim);font-size:14px}
+.meta{font-size:14px;color:var(--dim);margin-top:4px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.chips button{height:44px;padding:0 16px 0 10px;border-radius:22px;background:transparent;color:var(--dim);font-weight:600;display:flex;align-items:center;gap:9px;box-shadow:inset 0 0 0 1px var(--line)}
+.chips button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.chips i{display:flex}.chips i u{width:10px;height:22px;border-radius:5px;margin-left:-3px;opacity:.85}.chips i u:first-child{margin-left:0}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+section{border-top:1px solid var(--line);padding:64px 0}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.025em;margin:0 0 28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:24px;padding:26px 28px;box-shadow:inset 0 0 0 1px var(--line)}
+.card h3{font-size:20px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.card h3 svg{width:20px;height:20px;fill:currentColor}
+ol{margin:0;padding-left:22px;color:var(--dim)}ol li{margin:8px 0}ol b{color:var(--ink);font-weight:600}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
+.feat b{display:block;font-size:18px;margin-bottom:4px}.feat p{margin:0;color:var(--dim)}
+.feat u{display:block;width:34px;height:8px;border-radius:4px;margin-bottom:14px;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+#wall{position:fixed;inset:0;z-index:-1;background:#050506}#wall svg{width:100%;height:100%;display:block}#wall::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.12)}
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.req div{padding:18px 22px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);background:var(--panel)}
+.req b{display:block;margin-bottom:4px}.req p{margin:0;color:var(--dim)}
+details{border-top:1px solid var(--line);padding:4px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--dim);font-weight:400;font-size:24px;line-height:1}details[open] summary::after{content:"–"}
+details p{margin:0 0 18px;color:var(--dim);max-width:46em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}.cols p{color:var(--dim);margin:0 0 10px}
+h3.s{font-size:20px;margin:0 0 10px}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:start}
+.wall ul{margin:0 0 26px;padding:0;list-style:none}.wall li{padding:12px 0;border-top:1px solid var(--line);color:var(--dim)}.wall li b{color:var(--ink);font-weight:600}
+.wall .dl{justify-content:flex-start}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.55)}
+figcaption{margin-top:12px;color:var(--dim);font-size:14px;text-align:center}
+.big img{border-radius:22px}
+
+/* Phones and tablets */
+html,body{overflow-x:hidden}
+#try{overflow:hidden}
+#try .wrap,.hero{overflow:visible}
+img{max-width:100%}
+@media(max-width:700px){
+  nav{height:auto;padding:12px 0;gap:8px}
+  nav div{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  nav div::-webkit-scrollbar{display:none}
+  nav a{padding:10px 11px;font-size:15px;white-space:nowrap;flex:none}
+  .wrap{padding:0 18px}
+  section{padding:44px 0}
+  .hero{padding-top:0}
+  h1{margin-top:18px}
+  .lede{font-size:17px}
+  .hero-img{margin:6px auto 24px}
+  .dl{flex-direction:column;align-items:stretch}
+  .dl button{justify-content:center;width:100%}
+  .part .dl{align-items:stretch}
+  .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .four a{padding:14px 12px}
+  .card{padding:20px}
+  .cal{margin-top:-3vh;max-width:100%}
+  footer{flex-direction:column}
+  summary{font-size:17px}
+}
+@media(max-width:380px){nav b{font-size:18px}.four{grid-template-columns:1fr}}
+.bob{transform-box:fill-box;transform-origin:50% 50%;animation:bob 7s ease-in-out infinite}
+.glass{position:relative;z-index:2;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.05) 45%,rgba(255,255,255,.09));-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 1px rgba(255,255,255,.42),inset 1px 0 1px rgba(255,255,255,.14),inset 0 -1px 1px rgba(255,255,255,.2),inset 0 0 22px rgba(255,255,255,.05),0 12px 32px rgba(0,0,0,.28)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(240px circle at var(--x,30%) var(--y,0%),rgba(255,255,255,.16),transparent 70%);pointer-events:none}
+.cal{display:inline-flex;align-items:center;gap:18px;min-height:64px;padding:12px 28px;margin-top:-6vh;text-align:left;color:#fff;font-weight:500;font-size:clamp(15px,1.4vw,19px)}
+.cal .sep{width:1px;align-self:stretch;background:rgba(255,255,255,.18)}
+.cal i{width:9px;height:9px;border-radius:50%;background:#ff5638;flex:none}
+.cal small{display:block;font-size:12px;color:rgba(255,255,255,.62);font-weight:500}
+.cal span{display:flex;align-items:center;gap:10px}
+@media(max-width:600px){.cal{flex-wrap:wrap;gap:8px 14px;border-radius:24px}.cal .sep{display:none}}
+@media(prefers-reduced-transparency:reduce){.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1c1c1f}}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-2.5%) rotate(1.2deg)}}
+@media(prefers-reduced-motion:reduce){.bob{animation:none}html{scroll-behavior:auto}}
+
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:14px;margin-bottom:14px}
+.badge.on{background:var(--ink);color:#000}.badge.soon{box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}
+.part{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:center}
+.part.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.part.flip .pic{order:2}
+.part img{display:block;width:100%;height:auto}
+.part p{color:var(--dim);margin:0 0 14px;font-size:17px}
+.part ul{margin:0 0 22px;padding:0;list-style:none}.part li{padding:9px 0;border-top:1px solid var(--line);color:var(--dim)}.part li b{color:var(--ink);font-weight:600}
+.part .dl{justify-content:flex-start}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px auto 0;max-width:900px}
+.four a{display:block;text-decoration:none;padding:16px 14px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);background:var(--panel);text-align:left}
+.four b{display:block;font-size:16px}.four span{font-size:13px;color:var(--dim)}
+.wnote{min-height:22px;margin:12px 0 0;color:var(--dim);font-size:14px}
+@media(max-width:860px){.part,.part.flip{grid-template-columns:1fr}.part.flip .pic{order:0}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Pages and menu */
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,5,6,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav{height:64px;gap:12px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--ink)!important;padding:8px 0!important;background:none!important}
+.links{display:flex;align-items:center;gap:2px}
+.links a[aria-current=page]{color:var(--ink);background:rgba(255,255,255,.1)}
+.menu{display:none;font:inherit;font-weight:700;color:var(--ink);background:rgba(255,255,255,.1);border:0;border-radius:22px;height:44px;padding:0 18px;cursor:pointer}
+main[hidden]{display:none}
+.pcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pcard{display:block;text-decoration:none;padding:18px;border-radius:24px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line)}
+.pcard img{display:block;width:100%;height:auto;margin-bottom:8px}
+.pcard b{display:block;font-size:20px}.pcard span{color:var(--dim);font-size:14px}
+.pcard:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.dlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.dlist .card p{color:var(--dim);margin:0 0 16px}.dlist .dl{justify-content:flex-start}
+main>section:first-child{border-top:0}
+@media(max-width:900px){
+  .menu{display:block}
+  .links{display:none;position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;padding:8px 18px 18px;background:rgba(10,10,12,.97);border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .links a{padding:14px 12px!important;font-size:17px!important;border-radius:14px}
+  .links .spon{margin:6px 0 0;justify-content:center}
+  nav div.links{overflow:visible;margin-right:0;padding-right:18px}
+}
+@media(max-width:700px){.pcards{grid-template-columns:1fr}nav{height:64px;padding:0}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;transition:.25s;z-index:30;margin:0;max-width:calc(100% - 32px);padding:12px 18px;border-radius:16px;background:rgba(30,30,34,.96);color:#fff;font-size:15px;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.5);pointer-events:none;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+picture{display:block}picture img{display:block;width:100%;height:auto}
+@media(max-width:700px){.hero-img,picture img{max-width:100%;margin-left:auto;margin-right:auto}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head><body>
+<div id="wall" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="wa" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#1d2027"/><stop offset=".55" stop-color="#0a0a0c"/></linearGradient></defs><g fill="url(#wa)"><path d="M-60 210C420 40 820 420 1700 60V1100H-60z"/><path d="M-60 430C460 230 900 640 1700 240V1100H-60z"/><path d="M-60 650C500 440 980 860 1700 450V1100H-60z"/><path d="M-60 860C540 660 1040 1060 1700 680V1100H-60z"/></g></svg></div>
+<header class="top"><div class="wrap"><nav><a class="brand" href="#home" data-go="home">Weekscape</a>
+<div class="links" id="links"><a href="#wallpaper" data-go="wallpaper">Wallpaper</a><a href="#screensaver" data-go="screensaver">Screen saver</a><a href="#lockscreen" data-go="lockscreen">Lock screen</a><a href="#widgets" data-go="widgets">Widgets</a><a href="#download" data-go="download">Prices</a><a href="#faq" data-go="faq">Questions</a><a href="#about" data-go="about">About</a><a href="#sponsor" class="spon"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 5.3 3 1.8-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Sponsor</a></div>
+<button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button></nav></div></header>
+<main data-page="home"><div class="wrap"><div class="hero">
+  <h1>Your week, all over your screen</h1>
+  <p class="lede">Weekscape is a set of four in one liquid glass style: a calendar wallpaper, a screen saver, widgets, and a free lock screen.</p>
+  <picture><source media="(max-width:700px)" srcset="img/devices-wallpaper-tall.webp" width="1200" height="1500"><img class="hero-img" src="img/devices-wallpaper.webp" width="2400" height="1260" alt="Preview mockup of the Weekscape wallpaper on a desktop monitor and a laptop, with sample events"></picture>
+  <div class="dl">
+    <button class="main" data-free="app">Download Weekscape</button>
+    <button data-buy="bundle">Get all four · $7.99</button>
+  </div>
+  <p id="note" role="status"></p>
+  <p class="meta">One app for Mac and Windows installs everything · Version 1.0 · Not released yet · Wallpaper for Mac · Screen saver and widgets for Mac and Windows · Lock screen for every device</p>
+</div>
+</div>
+<section><div class="wrap"><h2>Four parts, one look</h2><div class="pcards"><a class="pcard" href="#wallpaper"><picture><source media="(max-width:700px)" srcset="img/devices-wallpaper-tall.webp" width="1200" height="1500"><img src="img/devices-wallpaper.webp" width="2400" height="1260" loading="lazy" alt=""></picture><b>Desktop wallpaper</b><span>Mac · $4.99</span></a><a class="pcard" href="#screensaver"><picture><source media="(max-width:700px)" srcset="img/devices-screensaver-tall.webp" width="1200" height="1500"><img src="img/devices-saver.webp" width="2400" height="1260" loading="lazy" alt=""></picture><b>Screen saver</b><span>Mac and Windows · $2.99</span></a><a class="pcard" href="#lockscreen"><picture><source media="(max-width:700px)" srcset="img/devices-lockscreen-tall.webp" width="1200" height="1500"><img src="img/devices-lockscreen.webp" width="2400" height="1260" loading="lazy" alt=""></picture><b>Lock screen</b><span>Every device · free</span></a><a class="pcard" href="#widgets"><picture><source media="(max-width:700px)" srcset="img/devices-widgets-tall.webp" width="1200" height="1500"><img src="img/devices-widgets.webp" width="2400" height="1260" loading="lazy" alt=""></picture><b>Widgets</b><span>Mac and Windows · $2.99</span></a></div></div></section>
+<section class="try"><div class="wrap" style="text-align:center">
+  <h2>Try the clock</h2>
+  <div id="clock"></div>
+  <div class="cal glass" id="cal"><span><b id="today">Sunday, 27 December</b></span><span class="sep"></span><span><i></i><span><small>Up next</small>Product sync · 11:00</span></span></div>
+  <div class="chips" id="chips" aria-label="Clock colour"></div>
+  <div class="dl" style="margin-top:14px"><button id="change">See the time change</button></div>
+  <p class="meta" style="margin-top:10px">Push the digits around, drag one anywhere, or tap to make them all hop.</p>
+</div></section>
+</main><main data-page="wallpaper" hidden><section><div class="wrap"><div class="part">
+  <div class="pic"><picture><source media="(max-width:700px)" srcset="img/devices-wallpaper-tall.webp" width="1200" height="1500"><img src="img/devices-wallpaper.webp" width="2400" height="1260" loading="lazy" alt="Preview mockup of the Weekscape wallpaper on a desktop monitor and a laptop, with sample events"></picture></div>
+  <div><span class="badge on">In version 1.0</span><h2>Desktop wallpaper</h2><p>Your calendar becomes your desktop. It sits behind your windows and stays in sync with iCloud.</p><ul><li><b>Your week at a glance.</b> 3, 5 or 7 days, with today highlighted and a month calendar.</li><li><b>Edit in place.</b> Add and change events and reminders right on the wallpaper.</li><li><b>The bubbly clock.</b> With liquid glass you can turn up or down.</li></ul><div class="dl"><button class="main" data-buy="wall"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.3zM14 5.3c.7-.9 1.2-2 1-3.3-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.3z"/></svg>Buy for Mac · $4.99</button></div><p class="wnote" role="status"></p></div>
+</div></div></section>
+</main>
+<main data-page="screensaver" hidden><section><div class="wrap"><div class="part flip">
+  <div class="pic"><picture><source media="(max-width:700px)" srcset="img/devices-screensaver-tall.webp" width="1200" height="1500"><img src="img/devices-saver.webp" width="2400" height="1260" loading="lazy" alt="Preview of the Weekscape screen saver on a desktop monitor, a laptop and a second screen, in Ocean, Candy and Sunset colours"></picture></div>
+  <div><span class="badge on">In version 1.0</span><h2>Screen saver</h2><p>When you step away, the clock floats across your screen with the date and your next event in a glass bar.</p><ul><li><b>Four colours.</b> Grey, Candy, Ocean or Sunset.</li><li><b>Springy changes.</b> Digits squash, pop and bounce every minute.</li><li><b>Mac and Windows.</b> On every screen you have.</li></ul><div class="dl"><button class="main" data-buy="saver">Buy · $2.99</button></div><p class="meta">Mac and Windows, one price.</p><p class="wnote" role="status"></p></div>
+</div></div></section>
+</main>
+<main data-page="lockscreen" hidden><section><div class="wrap"><div class="part">
+  <div class="pic"><picture><source media="(max-width:700px)" srcset="img/devices-lockscreen-tall.webp" width="1200" height="1500"><img src="img/devices-lockscreen.webp" width="2400" height="1260" loading="lazy" alt="Design preview of a Weekscape lock screen on a laptop and a phone, with sample events"></picture></div>
+  <div><span class="badge on">Free</span><h2>Lock screen</h2><p>Free lock screen pictures in the Weekscape waves and digits, for Mac, Windows, iPhone and iPad, in all four colours. Or make one with today's date in the Weekscape digits.</p><ul><li><b>12 sizes, 4 colours.</b> Sharp on Mac, Windows, iPhone and iPad screens.</li><li><b>Today's date.</b> Make a fresh lock screen with today's date on any device, or let Windows update it every morning.</li><li><b>Matches the rest.</b> Same waves and digits as the wallpaper.</li></ul><div class="dl"><button class="main" data-free="lock">Download the pictures</button><a class="btn" href="today.html">Make today's lock screen</a></div><p class="wnote" role="status"></p></div>
+</div>
+  <div class="stills"><figure style="margin:0"><img src="img/lock-grey.jpg" width="390" height="844" loading="lazy" alt="Weekscape lock screen picture in Grey"><figcaption>Grey</figcaption></figure><figure style="margin:0"><img src="img/lock-candy.jpg" width="390" height="844" loading="lazy" alt="Weekscape lock screen picture in Candy"><figcaption>Candy</figcaption></figure><figure style="margin:0"><img src="img/lock-ocean.jpg" width="390" height="844" loading="lazy" alt="Weekscape lock screen picture in Ocean"><figcaption>Ocean</figcaption></figure><figure style="margin:0"><img src="img/lock-sunset.jpg" width="390" height="844" loading="lazy" alt="Weekscape lock screen picture in Sunset"><figcaption>Sunset</figcaption></figure></div>
+</div></section>
+</main>
+<main data-page="widgets" hidden><section><div class="wrap"><div class="part flip">
+  <div class="pic"><picture><source media="(max-width:700px)" srcset="img/devices-widgets-tall.webp" width="1200" height="1500"><img src="img/devices-widgets.webp" width="2400" height="1260" loading="lazy" alt="Design preview of Weekscape widgets on a tablet and a phone: the glass clock, a calendar, up next and a week strip, with sample events"></picture></div>
+  <div><span class="badge on">In version 1.0</span><h2>Widgets</h2><p>Small glass widgets that keep the important parts of your calendar in sight. Real desktop widgets on the Mac, and see-through desktop widgets on Windows.</p><ul><li><b>Clock.</b> The same glass clock as the wallpaper, in small, medium and large.</li><li><b>Calendar.</b> Today's events, simplified, with what's on now.</li><li><b>Up next and This week.</b> Your next event, and a dot for every event this week.</li></ul><div class="dl"><button class="main" data-buy="widgets">Buy · $2.99</button></div><p class="meta">Mac (macOS 14 or later) and Windows, one price.</p><p class="wnote" role="status"></p></div>
+</div></div></section>
+</main>
+<main data-page="download" hidden><section><div class="wrap"><h2>Get the Weekscape app</h2><p class="lede" style="text-align:left;margin:0 0 20px">One small app installs everything. The lock screen installs straight away for free. For the other parts, buy on Gumroad, then paste the licence key from your receipt into the app.</p>
+<div class="dl" style="justify-content:flex-start;margin-bottom:40px"><button class="main" data-free="appMac">Weekscape for Mac</button><button data-free="appWin">Weekscape for Windows</button></div>
+<h2>Prices</h2><p class="lede" style="text-align:left;margin:0 0 24px">Pay once and keep it, updates included.</p>
+<div class="prices">
+<div class="card price best"><span class="tag">Best value</span><h3>All four</h3><big>$7.99</big><p>Desktop wallpaper, screen saver and widgets, plus the free lock screen. Save $2.98.</p><div class="dl"><button class="main" data-buy="bundle">Buy the set</button></div><p class="wnote" role="status"></p></div>
+<div class="card price"><h3>Desktop wallpaper</h3><big>$4.99<small>Mac</small></big><p>Your iCloud week behind your windows, editable in place.</p><div class="dl"><button class="main" data-buy="wall">Buy</button></div><p class="wnote" role="status"></p></div>
+<div class="card price"><h3>Screen saver</h3><big>$2.99<small>Mac and Windows</small></big><p>The floating clock with the date and your next event.</p><div class="dl"><button class="main" data-buy="saver">Buy</button></div><p class="wnote" role="status"></p></div>
+<div class="card price"><h3>Widgets</h3><big>$2.99<small>Mac and Windows</small></big><p>Clock, Up next, Today and This week.</p><div class="dl"><button class="main" data-buy="widgets">Buy</button></div><p class="wnote" role="status"></p></div>
+<div class="card price"><h3>Lock screen</h3><big>Free<small>Every device</small></big><p>48 pictures for Mac, Windows, iPhone and iPad, and today's date on demand.</p><div class="dl"><button class="main" data-free="lock">Download</button></div><p class="wnote" role="status"></p></div>
+</div>
+<div class="other"><b>Other downloads</b><ul><li><button class="linkish" data-free="lock">Lock screen pictures (zip)</button></li><li><a href="today.html">Make today's lock screen</a></li><li><a href="https://arhamster710.gumroad.com/l/vcdhb">Weekscape on Gumroad</a></li></ul></div>
+</div></section><section><div class="wrap">
+  <h2>Install in under a minute</h2>
+  <div class="card" style="margin-bottom:16px"><h3>The Weekscape app</h3><ol><li>Download Weekscape for your computer and open the zip.</li><li>Mac: move <b>Weekscape Installer</b> to Applications and open it. Windows: open <b>WeekscapeInstaller.exe</b>.</li><li>If a warning appears, Mac: <b>System Settings › Privacy &amp; Security › Open Anyway</b>. Windows: <b>More info › Run anyway</b>.</li><li>Click <b>Install</b> on the lock screen, or <b>Buy</b> on another part. After buying, click <b>I have a licence key</b> and paste the key from your Gumroad receipt.</li></ol></div>
+  <p class="meta" style="margin:0 0 16px">Prefer to set things up yourself? Each part's own steps are below.</p>
+  <div class="two">
+    <div class="card"><h3><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-1.9-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1.1-2.8-4.3zM14 5.3c.7-.9 1.2-2 1-3.3-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.3z"/></svg>Mac</h3>
+      <ol><li>Open the downloaded zip.</li><li>Double-click <b>Weekscape Clock.saver</b> and choose to install it for you.</li><li>If macOS says it can't check the file, open <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b>.</li><li>Open <b>System Settings › Screen Saver</b> and pick Weekscape Clock.</li><li>Click <b>Options</b> to choose a colour, the background and 12 or 24-hour time.</li></ol></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24"><path d="M3 5.5 10.4 4.5v7H3zM11.4 4.3 21 3v8.5h-9.6zM3 12.5h7.4v7L3 18.5zM11.4 12.5H21V21l-9.6-1.3z"/></svg>Windows</h3>
+      <ol><li>Open the downloaded zip and move <b>WeekscapeClock.scr</b> to a folder you'll keep, like Documents.</li><li>Right-click the file and choose <b>Install</b>.</li><li>If a blue Windows warning appears, click <b>More info › Run anyway</b>.</li><li>In the <b>Screen saver settings</b> window, pick WeekscapeClock.</li><li>Click <b>Settings</b> to choose a colour, the background and 12 or 24-hour time.</li></ol></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="card"><h3>Widgets on a Mac</h3><ol><li>Move <b>Weekscape Widgets</b> to Applications and open it once.</li><li>Click <b>Allow calendar access</b>.</li><li>Right-click the desktop, choose <b>Edit Widgets</b> and search for Weekscape.</li><li>Right-click a clock widget and choose <b>Edit</b> to pick its colour.</li></ol></div>
+    <div class="card"><h3>Widgets on Windows</h3><ol><li>Open the zip and move <b>WeekscapeWidgets.exe</b> to a folder you'll keep.</li><li>Double-click it. If a blue warning appears, click <b>More info › Run anyway</b>.</li><li>Drag the widgets where you like. Right-click one to add more, change the colour or start with Windows.</li><li>To see your events, choose <b>Calendar link</b> and paste a public iCloud, Google or Outlook calendar link.</li></ol></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3>Lock screen</h3><ol><li>Download the pictures and pick the size for your screen and the colour you like.</li><li>iPhone or iPad: open it in Photos, tap Share, then <b>Use as Wallpaper</b>.</li><li>Mac: <b>System Settings › Wallpaper › Add Photo</b>. The lock screen uses your desktop picture.</li><li>Windows: <b>Settings › Personalisation › Lock screen › Picture</b>. To show today's date every morning, run <b>set-windows-lockscreen.ps1 -Install</b> from the download.</li></ol></div>
+  <div class="card" style="margin-top:16px"><h3>Weekscape wallpaper (Mac)</h3>
+    <ol><li>Easiest: install it from the Weekscape app. Or open the downloaded zip, move <b>Weekscape</b> to Applications and open it.</li><li>If macOS says it can't check the app, open <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b>.</li><li>When Weekscape asks, allow access to <b>Calendars</b> and <b>Reminders</b>, so it can show and change your events.</li><li>Your week appears on the desktop. Open <b>Settings</b> on the wallpaper to choose calendars, glass strength and time format.</li></ol></div>
+  <div class="req">
+    <div><b>Mac needs</b><p>Screen saver: macOS 11 Big Sur or later, on Apple silicon or Intel. Wallpaper: a Mac signed in to iCloud, with your calendars in the Calendar app.</p></div>
+    <div><b>Windows needs</b><p>Windows 10 or 11. It uses the .NET Framework that comes with Windows, so there's nothing else to install.</p></div>
+    <div><b>Widgets need</b><p>Mac: macOS 14 Sonoma or later. Windows: Windows 10 or 11.</p></div>
+    <div><b>To remove it</b><p>Screen saver on a Mac: in Screen Saver settings, Control-click Weekscape Clock and choose Delete. On Windows: pick another screen saver, then delete WeekscapeClock.scr. Wallpaper: quit Weekscape and move it to the Bin.</p></div>
+  </div>
+</div></section>
+</main>
+<main data-page="faq" hidden><section><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>macOS or Windows warns me when I open it. Is it safe?</summary><p>The warning appears because the files aren't signed with a paid Apple or Microsoft certificate yet. On a Mac, open System Settings › Privacy &amp; Security and click Open Anyway. On Windows, click More info, then Run anyway.</p></details>
+  <details><summary>Why don't I see my next event?</summary><p>On a Mac, the glass bar shows your next event when you allow Calendar access. Some versions of macOS don't ask screen savers for it, and then the bar shows only the date. On Windows the bar always shows the date only.</p></details>
+  <details><summary>How do I change the colour or background?</summary><p>On a Mac, open Screen Saver settings, pick Weekscape Clock and click Options. On Windows, open Screen saver settings, pick WeekscapeClock and click Settings. Both let you choose Grey, Candy, Ocean or Sunset, the Weekscape waves or plain black, and 12 or 24-hour time.</p></details>
+  <details><summary>Does it work with more than one screen?</summary><p>Yes. The clock shows on every screen.</p></details>
+  <details><summary>Will it slow down my computer?</summary><p>No. The screen saver only draws the clock and closes as soon as you move the mouse or press a key. The widgets redraw once a minute.</p></details>
+  <details><summary>What's the difference between the wallpaper and the screen saver?</summary><p>The Weekscape wallpaper is a Mac app that shows your calendar on the desktop while you work, and you can add and edit events there. Weekscape Clock is the screen saver: just the clock, shown when your computer is idle, on Mac and Windows.</p></details>
+  <details><summary>Why does the wallpaper ask for Calendars and Reminders?</summary><p>It shows your events and reminders, and saves the ones you add or change. Without that access it can't show your week.</p></details>
+  <details><summary>How much does it cost?</summary><p>The lock screen is free. The desktop wallpaper is $4.99, the screen saver $2.99 and the widgets $2.99, or all four for $7.99. You pay once on Gumroad and keep it, with updates.</p></details>
+  <details><summary>Do I pay again for Windows?</summary><p>No. The screen saver and widgets each come with both the Mac and Windows versions.</p></details>
+  <details><summary>How do the Windows widgets get my events?</summary><p>Paste a calendar link that ends in .ics or starts with webcal://. In iCloud: Calendar › Share Calendar › Public Calendar, then copy the link. The widgets only read that link, on your computer. Until you add one, they show sample events.</p></details>
+</div></section>
+</main>
+<main data-page="about" hidden><section><div class="wrap">
+  <div class="cols">
+    <div><h2>Privacy</h2><p>The screen saver and widgets never send your data anywhere. On a Mac they read your calendar only on your computer. The Windows widgets read only the calendar link you give them, and the Windows screen saver doesn't read your calendar at all.</p><p>The Weekscape wallpaper works with your calendars and reminders through your Mac's own Calendar and Reminders, which sync with iCloud as usual. Weekscape doesn't send them anywhere else. Your settings are saved on your computer.</p></div>
+    <div><h2>Credits</h2><p>Designed and made by Arham Shah. The digits and their animation come from the Weekscape calendar wallpaper.</p><p>The lock screen pictures and tools are free under the MIT licence. The wallpaper, screen saver and widgets are paid. Found a problem or have an idea? <a href="#github" class="ghlink">Open an issue on GitHub</a>.</p><p>If you enjoy Weekscape, you can also <a href="#sponsor" class="sponlink">sponsor it on GitHub</a>.</p></div>
+  </div>
+</div></section>
+</main>
+
+<div class="wrap"><footer><span>Weekscape 1.0 · Weekscape by Arham Shah · © 2026 Arham Shah</span><span><a href="#github" id="gh">GitHub</a> · Lock screen under the MIT licence</span></footer></div>
+<script>
+// Bubble Clock: fat, see-through digits that overlap, lean away from the pointer and spring back.
+// Taken from Calendar Wallpaper. Designed and made by Arham Shah.
+// Screen saver version for Weekscape: adds flat (no glass), palette (one colour per digit), tilt and float.
+//
+// How to use it:
+//   <div id="clock" style="width:262px"></div>
+//   (load bubble-clock.js with a script tag)
+//   then, in your own script:
+//     const clock = BubbleClock(document.getElementById("clock"), { color: "grey", glass: 60 });
+//     clock.start();          // shows the real time and keeps it updated
+//     // clock.set("10:09");  // or show any time you like
+//   (end of your script)
+//
+// Options: color (a name from COLORS or any CSS colour), glass (0 to 100), height (tallest, in px),
+// digit (widest digit, in px), h24 (true for 24-hour time).
+// Move the pointer near a digit to push it, drag one to pull it, click to make them all hop.
+(function (root) {
+  "use strict";
+
+  const COLORS = { grey: "#d2d2d8", white: "#ffffff", blue: "#5aa9ff", orange: "#ff9a3d", green: "#6fdc6a", pink: "#ff7fa8" };
+  const SHADES = [100, 80, 92, 72];   // each digit is a slightly different shade, so the overlaps show
+  const OVERLAP = 0.14;               // how far neighbouring digits overlap, as a share of a digit's width
+  const widthOf = c => c === ":" ? 0.3 : c === "1" ? 0.68 : 1;
+  const clamp = (lo, hi, v) => Math.max(lo, Math.min(hi, v));
+  let count = 0;
+
+  // ---------- The drawings ----------
+  // Each digit is one line, drawn with a very thick round pen. The box is the middle of that line:
+  // L left, R right, T top, B bottom. S is how thick the pen is.
+  function digitPath(c, L, R, T, B, S) {
+    const h = B - T, X = (L + R) / 2, rx = (R - L) / 2, q = Math.min(rx, h / 4), M = T + h * 0.49;
+    const arc = (sweep, x, y) => `A${rx} ${q} 0 0 ${sweep} ${x} ${y}`;
+    switch (c) {
+      case ":": return `M${X} ${T + h * 0.24}v.01M${X} ${T + h * 0.76}v.01`;
+      case "0": return `M${L} ${T + q}${arc(1, R, T + q)}V${B - q}${arc(1, L, B - q)}Z`;
+      case "1": return `M${L} ${T + S * 0.42}L${R} ${T}V${B}`;
+      case "2": return `M${L} ${T + q}${arc(1, R, T + q)}C${R} ${T + h * 0.55} ${L} ${T + h * 0.62} ${L} ${B}H${R}`;
+      case "3": return `M${L} ${T + h * 0.2}A${rx} ${h * 0.245} 0 1 1 ${X} ${M}A${rx} ${h * 0.255} 0 1 1 ${L} ${B - h * 0.2}`;
+      case "4": return `M${L + S * 0.34} ${T}L${L} ${T + h * 0.62}H${R}M${R - S * 0.2} ${T + h * 0.3}V${B}`;
+      case "5": return `M${R} ${T}H${L}V${T + h * 0.43}Q${R} ${T + h * 0.36} ${R} ${B - h * 0.27}A${rx} ${h * 0.27} 0 0 1 ${X} ${B}Q${L + S * 0.1} ${B} ${L} ${B - h * 0.07}`;
+      case "6": return `M${R - S * 0.1} ${T}Q${L} ${T + h * 0.2} ${L} ${B - q}${arc(0, R, B - q)}V${M + q}${arc(0, L, M + q)}`;
+      case "7": return `M${L} ${T}H${R}Q${X} ${T + h * 0.45} ${X - S * 0.1} ${B}`;
+      case "8": return `M${X} ${T}A${rx} ${h * 0.245} 0 0 1 ${X} ${M}A${rx} ${h * 0.245} 0 0 1 ${X} ${T}M${X} ${M}A${rx} ${h * 0.255} 0 0 1 ${X} ${B}A${rx} ${h * 0.255} 0 0 1 ${X} ${M}`;
+      case "9": return `M${L + S * 0.1} ${B}Q${R} ${B - h * 0.2} ${R} ${T + q}${arc(0, L, T + q)}V${M - q}${arc(0, R, M - q)}`;
+    }
+    return "";
+  }
+
+  function BubbleClock(el, options) {
+    const opt = Object.assign({ color: "grey", glass: 60, height: 142, digit: 98, h24: false, flat: false, palette: null, tilt: true, opacity: 0.8 }, options);
+    const TILT = [-5, 4, -3, 6], LIFT = [-0.03, 0.025, -0.02, 0.03];
+    const id = "bc" + ++count + "-";
+    let time = "", timer = 0, frame = 0, bubbles = [], pointer = null, grab = null;
+    let W = 0, H = 0, offset = 0;                              // size of the clock, and space to its left
+    let lightX = 0.12, lightY = -0.35, aimX = 0.12, aimY = -0.35; // where the light is, and where it is heading
+
+    Object.assign(el.style, { position: "relative", overflow: "visible", cursor: "grab", touchAction: "none" });
+    el.setAttribute("role", "img");
+
+    // ---------- Drawing the time ----------
+    function draw(animate) {
+      W = el.clientWidth; if (!W || !time) return;
+      el.setAttribute("aria-label", time);
+      const ch = [...time], overlaps = i => i < ch.length - 1 && ch[i] !== ":" && ch[i + 1] !== ":";
+      const units = ch.reduce((sum, c, i) => sum + widthOf(c) - (overlaps(i) ? OVERLAP : 0), 0);
+      const w = Math.min(opt.digit, W / units);                // width of one full digit
+      H = Math.round(Math.min(opt.height, w * 1.62));
+      const S = Math.min(w * 0.4, H * 0.27), T = S / 2, B = H - S / 2, glass = opt.glass / 100, base = COLORS[opt.color] || opt.color;
+      const box = `x="-60" y="-60" width="${W + 120}" height="${H + 120}"`;
+      let x = 0, shade = 0, digits = "";
+
+      ch.forEach((c, i) => {
+        const pen = c === ":" ? S * 0.6 : S, cw = w * widthOf(c), L = x + S / 2, R = x + cw - S / 2, d = digitPath(c, L, R, T, B, S);
+        const k = c === ":" ? -1 : shade, color = c === ":" ? (opt.flat ? "#fff" : `color-mix(in srgb,${base} 84%,#000)`) : opt.palette ? opt.palette[shade++ % opt.palette.length] : `color-mix(in srgb,${base} ${SHADES[shade++ % 4]}%,#000)`;
+        const tilt = opt.tilt && k >= 0 ? `rotate(${TILT[k % 4]} ${(L + R) / 2} ${H / 2}) translate(0 ${(LIFT[k % 4] * H).toFixed(1)})` : "";
+        // A ring mask: the thick line with a thinner line cut out of it, which leaves only the edge.
+        const ring = (name, out, inn) => `<mask id="${id}${name}${i}" maskUnits="userSpaceOnUse" ${box}><path d="${d}" stroke="#fff" stroke-width="${out}"/><path d="${d}" stroke="#000" stroke-width="${inn}"/></mask>`;
+        const flat = `<path d="${d}" stroke="${color}" stroke-opacity="${c === ":" ? 0.85 : opt.opacity}" stroke-width="${pen}"/>`;
+        digits += `<g class="dg" data-cx="${(L + R) / 2}" data-c="${c}" data-w="${pen}"><g class="in" style="transform-box:fill-box;transform-origin:center"><g transform="${tilt}"><g class="bob" style="animation-delay:${-i * 1.7}s">` + (opt.flat ? flat : `
+          <defs>${ring("edge", pen, pen - 2.4)}${ring("inside", pen - 2.4, pen - pen * 0.36)}</defs>
+          <path d="${d}" stroke="${color}" stroke-opacity="${0.72 - 0.36 * glass}" stroke-width="${pen}"/>
+          <path d="${d}" stroke="url(#${id}spot)" stroke-width="${pen - 2}" opacity="${0.25 + 0.6 * glass}"/>
+          <rect ${box} fill="url(#${id}inner)" mask="url(#${id}inside${i})" opacity="${0.2 + 0.8 * glass}"/>
+          <rect ${box} fill="url(#${id}rim)" mask="url(#${id}edge${i})"/>
+          <path class="hi" d="${d}" stroke="url(#${id}shine)" stroke-width="${pen * 0.11}" opacity="${0.15 + 0.6 * glass}"/>`) + `</g></g></g></g>`;
+        x += cw - (overlaps(i) ? w * OVERLAP : 0);
+      });
+
+      const old = [...el.querySelectorAll(".dg")], stop = (o, c, a) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`;
+      offset = Math.max(0, (W - x) / 2);
+      el.style.height = H + "px";
+      // The canvas is much bigger than the clock, so digits never get cut off when they fly or get dragged.
+      el.innerHTML = `<svg width="${W + 520}" height="${H + 360}" viewBox="-260 -180 ${W + 520} ${H + 360}" style="position:absolute;left:-260px;top:-180px;pointer-events:none;overflow:visible" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs>
+        <linearGradient id="${id}rim" gradientUnits="userSpaceOnUse">${stop(0, "#fff", 1)}${stop(0.32, "#fff", 0.3)}${stop(0.62, "#fff", 0.16)}${stop(1, "#fff", 0.82)}</linearGradient>
+        <linearGradient id="${id}inner" gradientUnits="userSpaceOnUse">${stop(0, "#fff", 0.34)}${stop(0.5, "#000", 0.16)}${stop(1, "#fff", 0.2)}</linearGradient>
+        <radialGradient id="${id}spot" gradientUnits="userSpaceOnUse" r="${W * 0.42}">${stop(0, "#fff", 0.7)}${stop(0.45, "#fff", 0.16)}${stop(1, "#fff", 0)}</radialGradient>
+        <radialGradient id="${id}shine" gradientUnits="userSpaceOnUse" r="${W * 0.62}">${stop(0, "#fff", 0.95)}${stop(0.5, "#fff", 0.28)}${stop(1, "#fff", 0.04)}</radialGradient>
+        </defs><g transform="translate(${offset} 0)">${digits}</g></svg>`;
+      bubbles = [...el.querySelectorAll(".dg")].map((e, i) => ({ e, cx: +e.dataset.cx + offset, cy: H / 2, x: bubbles[i]?.x || 0, y: bubbles[i]?.y || 0, vx: 0, vy: 0 }));
+      light();
+      if (bubbles.some(b => b.x || b.y)) spring();
+      if (animate) change(old.length === ch.length ? old : []);
+    }
+
+    // ---------- Changing the time ----------
+    // The old digit squashes, then pops up and away. The new one springs in from below and knocks its neighbours.
+    function change(old) {
+      if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+      let n = 0;
+      bubbles.forEach((b, i) => {
+        const o = old[i]; if (o && o.dataset.c === b.e.dataset.c) return;
+        const delay = n++ * 90, k = H * 0.55;
+        if (o) {
+          const ghost = o.cloneNode(true); ghost.removeAttribute("transform"); b.e.parentNode.append(ghost);
+          ghost.querySelector(".in").animate([
+            { transform: "none", opacity: 1 },
+            { transform: `translateY(${k * 0.08}px) scale(1.12,.86)`, opacity: 1, offset: 0.22 },
+            { transform: `translateY(${-k}px) scale(.55,.8) rotate(-24deg)`, opacity: 0 }
+          ], { duration: 620, delay, easing: "cubic-bezier(.4,0,.3,1)", fill: "both" }).onfinish = () => ghost.remove();
+        }
+        b.e.querySelector(".in").animate([
+          { transform: `translateY(${k}px) scale(.4) rotate(30deg)`, opacity: 0 },
+          { transform: `translateY(${-H * 0.1}px) scale(.94,1.12) rotate(-6deg)`, opacity: 1, offset: 0.45 },
+          { transform: "translateY(3px) scale(1.1,.9) rotate(2deg)", offset: 0.66 },
+          { transform: "translateY(-2px) scale(.98,1.03)", offset: 0.83 },
+          { transform: "none", opacity: 1 }
+        ], { duration: 1150, delay: delay + (o ? 170 : 0), easing: "ease-out", fill: "backwards" });
+        setTimeout(() => {
+          bubbles.forEach((q, m) => { if (m !== i) { q.vx += Math.sign(m - i) / Math.abs(m - i) * 5; q.vy -= 3 / Math.abs(m - i); } });
+          spring();
+        }, delay + (o ? 560 : 420));
+      });
+    }
+
+    // ---------- The glass light ----------
+    // The light follows the pointer, so the edges and highlights slide around each digit.
+    function light() {
+      const svg = el.querySelector("svg"); if (!svg) return;
+      const X = lightX * W, Y = lightY * H, cx = W / 2, cy = H / 2, a = Math.atan2(Y - cy, X - cx), c = Math.cos(a) * W / 2, s = Math.sin(a) * W / 2;
+      if (opt.flat) return;
+      const set = (name, o) => { const e = svg.querySelector("#" + id + name); for (const k in o) e.setAttribute(k, o[k]); };
+      const line = { x1: cx + c, y1: cy + s, x2: cx - c, y2: cy - s }, point = { cx: clamp(-30, W + 30, X), cy: clamp(-24, H + 24, Y) };
+      set("rim", line); set("inner", line); set("spot", point); set("shine", point);
+      for (const b of bubbles) {
+        const r = +b.e.dataset.w * 0.27, t = Math.atan2(Y - b.cy - b.y, X - b.cx - b.x);
+        b.e.querySelector(".hi").setAttribute("transform", `translate(${(Math.cos(t) * r).toFixed(2)} ${(Math.sin(t) * r).toFixed(2)})`);
+      }
+    }
+
+    // ---------- The springs ----------
+    // Runs only while something is moving, then stops, so a still clock costs nothing.
+    function spring() { if (!frame) frame = requestAnimationFrame(step); }
+    function step() {
+      let moving = false;
+      lightX += (aimX - lightX) * 0.16; lightY += (aimY - lightY) * 0.16;
+      if (Math.abs(aimX - lightX) + Math.abs(aimY - lightY) > 0.004) moving = true;
+      for (const b of bubbles) {
+        let mx, my;                                            // how fast it is moving, for the stretch
+        if (grab && grab.b === b) {
+          mx = (grab.x - b.x) * 0.35; my = (grab.y - b.y) * 0.35; b.x += mx; b.y += my; b.vx = b.vy = 0; moving = true;
+        } else {
+          let tx = 0, ty = 0;
+          if (pointer) { const dx = b.cx - pointer.x, dy = b.cy - pointer.y, d = Math.hypot(dx, dy) || 1, push = Math.max(0, 1 - d / 120) * 15; tx = dx / d * push; ty = dy / d * push; }
+          b.vx = (b.vx + (tx - b.x) * 0.09) * 0.84; b.vy = (b.vy + (ty - b.y) * 0.09) * 0.84; b.x += b.vx; b.y += b.vy; mx = b.vx; my = b.vy;
+          if (Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(tx - b.x) + Math.abs(ty - b.y) > 0.06) moving = true; else { b.x = tx; b.y = ty; }
+        }
+        const stretch = (Math.abs(mx) - Math.abs(my)) * 0.018, sx = 1 + clamp(-0.16, 0.2, stretch), sy = 1 - clamp(-0.2, 0.16, stretch), cx = b.cx - offset;
+        b.e.setAttribute("transform", `translate(${b.x.toFixed(2)} ${b.y.toFixed(2)}) rotate(${(b.x * 0.35).toFixed(2)} ${cx} ${b.cy}) translate(${cx} ${b.cy}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${-cx} ${-b.cy})`);
+      }
+      light();
+      frame = moving ? requestAnimationFrame(step) : 0;
+    }
+
+    // ---------- Pointer ----------
+    const at = e => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const follow = e => { if (!bubbles.length) return; const p = at(e); aimX = clamp(-1, 2.6, p.x / W); aimY = clamp(-1.6, 3, p.y / H); spring(); };
+    const move = e => { pointer = at(e); if (grab) { grab.x = clamp(-190, 190, pointer.x - grab.sx); grab.y = clamp(-70, 90, pointer.y - grab.sy); } spring(); };
+    const leave = () => { if (!grab) { pointer = null; spring(); } };
+    const down = e => {
+      pointer = at(e); const b = [...bubbles].sort((p, q) => Math.abs(p.cx - pointer.x) - Math.abs(q.cx - pointer.x))[0]; if (!b) return;
+      grab = { b, x: b.x, y: b.y, sx: pointer.x - b.x, sy: pointer.y - b.y, t: Date.now() }; el.style.cursor = "grabbing";
+      try { el.setPointerCapture(e.pointerId); } catch (_) {}
+    };
+    const up = () => {
+      if (!grab) return; const g = grab; grab = null; pointer = null; el.style.cursor = "grab";
+      const clicked = Date.now() - g.t < 220 && Math.hypot(g.x - g.b.x, g.y - g.b.y) < 6;
+      if (clicked) bubbles.forEach((b, i) => setTimeout(() => { b.vy = -9; spring(); }, i * 55));
+      spring();
+    };
+    const resize = () => draw(false);
+    const events = [[root, "pointermove", follow], [root, "resize", resize], [el, "pointermove", move], [el, "pointerleave", leave], [el, "pointerdown", down], [el, "pointerup", up], [el, "pointercancel", up]];
+    events.forEach(([t, n, f]) => t.addEventListener(n, f, { passive: true }));
+
+    // ---------- What you can call ----------
+    const api = {
+      set(t) { t = String(t); if (!/^[0-9:]+$/.test(t)) throw new Error("Use only digits and colons, like 10:09"); if (t !== time) { time = t; draw(true); } return api; },
+      update(o) { Object.assign(opt, o); if (timer) tick(); draw(false); return api; },
+      start() { if (!timer) { tick(); timer = setInterval(tick, 1000); } return api; },
+      stop() { clearInterval(timer); timer = 0; return api; },
+      destroy() { api.stop(); cancelAnimationFrame(frame); events.forEach(([t, n, f]) => t.removeEventListener(n, f)); bubbles = []; el.innerHTML = ""; }
+    };
+    function tick() { const n = new Date(), two = v => String(v).padStart(2, "0"); api.set((opt.h24 ? two(n.getHours()) : (n.getHours() + 11) % 12 + 1) + ":" + two(n.getMinutes())); }
+    return api;
+  }
+
+  BubbleClock.COLORS = COLORS;
+  BubbleClock.OVERLAP = OVERLAP;
+  BubbleClock.widthOf = widthOf;
+  BubbleClock.digitPath = digitPath;
+  root.BubbleClock = BubbleClock;
+  if (typeof module !== "undefined" && module.exports) module.exports = BubbleClock;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+{
+// Fill these in at launch: the GitHub repo and the two release files.
+const REPO = "https://github.com/CodeA11/weekscape";
+const SPONSOR = "";                              // e.g. "https://github.com/sponsors/USER"
+const FILES = { lock: "Weekscape-Lockscreen.zip", appMac: "Weekscape-Installer-Mac.zip", appWin: "Weekscape-Installer-Windows.zip" };    // attached to releases of the public repo
+// Paste each Gumroad product link here, e.g. "https://yourname.gumroad.com/l/weekscape-bundle". Empty means not on sale yet.
+const GUMROAD = { bundle: "https://arhamster710.gumroad.com/l/vcdhb", wall: "https://arhamster710.gumroad.com/l/imtea", saver: "https://arhamster710.gumroad.com/l/objimw", widgets: "https://arhamster710.gumroad.com/l/ljmwoa", lock: "https://arhamster710.gumroad.com/l/lgtktx" };
+const PAL = [["Grey",["#e2e2e6","#9c9ca4","#c4c4ca","#7d7d86"]],["Candy",["#ff8fb1","#ffb36b","#ffe066","#c79bff"]],["Ocean",["#5ec8ff","#3f7cff","#47e0c4","#8fb4ff"]],["Sunset",["#ff6a52","#ff9e45","#ffcf5a","#ff5fa2"]]];
+const $ = id => document.getElementById(id), note = $("note");
+const toastEl = document.createElement("p"); toastEl.id = "toast"; toastEl.setAttribute("role", "status"); document.body.append(toastEl);
+let toastT = 0; const toast = t => { toastEl.textContent = t; toastEl.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("on"), 3200); };
+let p = 0; try { p = Math.max(0, PAL.findIndex(x => x[0] === localStorage.wsColour)); } catch (e) {}
+const size = () => { const h = Math.round(Math.min(innerHeight * 0.42, innerWidth * 0.6, 440)); return { height: h, digit: h / 1.62 }; }; // keep the wallpaper's digit shape
+const clock = BubbleClock($("clock"), Object.assign({ flat: true, palette: PAL[p][1] }, size())).start();
+$("clock").style.touchAction = "none"; // touches on the digits go to the clock; swipe above or below it to scroll
+const chips = $("chips");
+chips.innerHTML = PAL.map(([n, c], i) => `<button aria-pressed="${i === p}" data-i="${i}"><i>${c.map(x => `<u style="background:${x}"></u>`).join("")}</i>${n}</button>`).join("");
+chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; p = +b.dataset.i;
+  chips.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); clock.update({ palette: PAL[p][1] });
+  try { localStorage.wsColour = PAL[p][0]; } catch (e) {} });
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-buy],button[data-free]"); if (!b) return;
+  if (b.dataset.free === "app") { const win = /Win/.test(navigator.platform) || /Windows/.test(navigator.userAgent), mobile = /iPhone|iPad|Android/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+    if (mobile) { location.hash = "lockscreen"; toast("The Weekscape app is for Mac and Windows. On a phone or iPad, get the free lock screen here."); return; }
+    location.href = `${REPO}/releases/latest/download/${FILES[win ? "appWin" : "appMac"]}`; return; }
+  if (b.dataset.buy) { const url = GUMROAD[b.dataset.buy]; if (url) { location.href = url; return; } toast("Weekscape goes on sale at launch."); return; }
+  if (REPO) { location.href = `${REPO}/releases/latest/download/${FILES[b.dataset.free]}`; return; }
+  if (GUMROAD[b.dataset.free]) { location.href = GUMROAD[b.dataset.free]; return; }
+  toast("The free download opens when Weekscape launches on GitHub."); });
+document.querySelectorAll("#gh,.ghlink").forEach(gh => { if (REPO) gh.href = gh.classList.contains("ghlink") ? REPO + "/issues" : REPO; else gh.addEventListener("click", e => { e.preventDefault(); toast("The GitHub page goes live with the launch."); }); });
+document.querySelectorAll(".spon,.sponlink").forEach(a => { if (SPONSOR) { a.href = SPONSOR; a.target = "_blank"; a.rel = "noopener"; } else a.addEventListener("click", e => { e.preventDefault(); toast("The Sponsor page opens with the launch."); }); });
+let demo = 0, demoT = 0;
+$("change").addEventListener("click", () => {
+  const now = new Date(); demo++;
+  const m = now.getHours() * 60 + now.getMinutes() + demo;
+  clock.stop(); clock.set(((Math.floor(m / 60) % 24 + 11) % 12 + 1) + ":" + String(m % 60).padStart(2, "0"));
+  clearTimeout(demoT); demoT = setTimeout(() => { demo = 0; clock.start(); }, 8000);
+});
+addEventListener("resize", () => clock.update(size()));
+const cal=document.getElementById("cal");
+addEventListener("pointermove",e=>{const r=cal.getBoundingClientRect();cal.style.setProperty("--x",e.clientX-r.left+"px");cal.style.setProperty("--y",e.clientY-r.top+"px")},{passive:true});
+document.getElementById("today").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+
+}
+</script>
+<script>
+{
+const pages = [...document.querySelectorAll("main[data-page]")], links = document.getElementById("links"), menu = document.getElementById("menu");
+const names = { home: "Weekscape", wallpaper: "Wallpaper", screensaver: "Screen saver", lockscreen: "Lock screen", widgets: "Widgets", download: "Prices", faq: "Questions", about: "About" };
+function show() {
+  let k = location.hash.slice(1); if (!names[k]) k = "home";
+  pages.forEach(m => { m.hidden = m.dataset.page !== k; });
+  document.querySelectorAll(".links a[data-go]").forEach(a => { if (a.dataset.go === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  document.title = k === "home" ? "Weekscape" : names[k] + " · Weekscape";
+  links.classList.remove("open"); menu.setAttribute("aria-expanded", "false");
+  window.scrollTo(0, 0);
+  dispatchEvent(new Event("resize"));
+}
+menu.addEventListener("click", () => { const o = links.classList.toggle("open"); menu.setAttribute("aria-expanded", o); });
+addEventListener("hashchange", show); show();
+}
+</script>
+</body></html>

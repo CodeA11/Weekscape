@@ -1,0 +1,58 @@
+# Weekscape. Designed and made by Arham Shah. © 2026 Arham Shah.
+# When a release is published, this builds the Weekscape Installer for Mac and Windows and packs the free lock screen,
+# and attaches all three to the release. The website's download buttons point at these files.
+# The paid parts are attached to the same release by the private weekscape-pro repo's Build workflow.
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  RELEASE_BASE: https://github.com/${{ github.repository }}/releases/latest/download
+
+jobs:
+  lockscreen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the lock screen
+        run: |
+          mkdir -p dist/Weekscape-Lockscreen
+          cp -r lockscreen/images lockscreen/today.html lockscreen/set-windows-lockscreen.ps1 lockscreen/README.md LICENSE dist/Weekscape-Lockscreen/
+          cd dist && zip -qr Weekscape-Lockscreen.zip Weekscape-Lockscreen
+      - uses: actions/upload-artifact@v4
+        with: { name: Weekscape-Lockscreen, path: dist/Weekscape-Lockscreen.zip }
+      - if: github.event_name == 'release'
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/Weekscape-Lockscreen.zip --clobber
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+  installer-mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash installer/macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: Weekscape-Installer-Mac, path: installer/macos/build/Weekscape-Installer-Mac.zip }
+      - if: github.event_name == 'release'
+        run: gh release upload "${{ github.event.release.tag_name }}" installer/macos/build/Weekscape-Installer-Mac.zip --clobber
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+  installer-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: installer\windows\build.bat
+        shell: cmd
+      - run: Compress-Archive -Path installer\windows\build\WeekscapeInstaller.exe -DestinationPath Weekscape-Installer-Windows.zip
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with: { name: Weekscape-Installer-Windows, path: Weekscape-Installer-Windows.zip }
+      - if: github.event_name == 'release'
+        run: gh release upload "${{ github.event.release.tag_name }}" Weekscape-Installer-Windows.zip --clobber
+        shell: pwsh
+        env: { GH_TOKEN: "${{ github.token }}" }
