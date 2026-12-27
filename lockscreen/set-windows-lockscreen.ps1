@@ -1,5 +1,5 @@
-﻿# Weekscape. Designed and made by Arham Shah. © 2026 Arham Shah.
-# Weekscape: sets today's date as the Windows lock screen, in the Weekscape digits.
+﻿# Glyde. Designed and made by Arham Shah. © 2026 Arham Shah.
+# Glyde: sets today's date as the Windows lock screen, in the Glyde digits.
 # Run once:            powershell -ExecutionPolicy Bypass -File set-windows-lockscreen.ps1 -Colour Ocean
 # Run every morning:   powershell -ExecutionPolicy Bypass -File set-windows-lockscreen.ps1 -Install -Colour Ocean
 param([ValidateSet("Grey","Candy","Ocean","Sunset")][string]$Colour = "Grey", [switch]$Install, [switch]$Uninstall)
@@ -10,7 +10,7 @@ if ($PSVersionTable.PSEdition -eq "Core") {
   if ($Install) { $passOn += "-Install" }; if ($Uninstall) { $passOn += "-Uninstall" }
   & powershell.exe @passOn; exit $LASTEXITCODE
 }
-$task = "Weekscape lock screen"
+$task = "Glyde lock screen"
 if ($Uninstall) { Unregister-ScheduledTask -TaskName $task -Confirm:$false -ErrorAction SilentlyContinue; "Removed the daily update."; return }
 if ($Install) {
   $cmd = "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$PSCommandPath`" -Colour $Colour"
@@ -22,7 +22,7 @@ if ($Install) {
 
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
 using System; using System.Drawing; using System.Drawing.Drawing2D; using System.Drawing.Imaging; using System.Globalization;
-public static class WeekscapeLock {
+public static class GlydeLock {
   static readonly string[] P = {
     "M 20 50 C 20 33.431 33.431 20 50 20 C 66.569 20 80 33.431 80 50 L 80 112 C 80 128.569 66.569 142 50 142 C 33.431 142 20 128.569 20 112 Z",
     "M 20 36.8 L 48 20 L 48 142",
@@ -70,7 +70,7 @@ public static class WeekscapeLock {
       using (Font f = new Font("Segoe UI Semibold", u * 0.05f, FontStyle.Regular, GraphicsUnit.Pixel)) using (SolidBrush tb = new SolidBrush(Color.FromArgb(235, 255, 255, 255))) {
         SizeF ts = g.MeasureString(label, f); g.DrawString(label, f, tb, (W - ts.Width) / 2, top + h + u * 0.04f); }
       using (Font cf = new Font("Segoe UI", u * 0.016f, FontStyle.Regular, GraphicsUnit.Pixel)) using (SolidBrush cb2 = new SolidBrush(Color.FromArgb(72, 255, 255, 255))) {
-        string credit = "Weekscape by Arham Shah"; SizeF cs = g.MeasureString(credit, cf); g.DrawString(credit, cf, cb2, (W - cs.Width) / 2, H - u * 0.04f - cs.Height); }
+        string credit = "Glyde by Arham Shah"; SizeF cs = g.MeasureString(credit, cf); g.DrawString(credit, cf, cb2, (W - cs.Width) / 2, H - u * 0.04f - cs.Height); }
       b.Save(file, ImageFormat.Jpeg);
     }
   }
@@ -80,11 +80,11 @@ public static class WeekscapeLock {
 $pal = @{ Grey = @("#e2e2e6","#9c9ca4","#c4c4ca","#7d7d86"); Candy = @("#ff8fb1","#ffb36b","#ffe066","#c79bff"); Ocean = @("#5ec8ff","#3f7cff","#47e0c4","#8fb4ff"); Sunset = @("#ff6a52","#ff9e45","#ffcf5a","#ff5fa2") }
 Add-Type -AssemblyName System.Windows.Forms
 $screen = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-$dir = Join-Path $env:LOCALAPPDATA "Weekscape"; New-Item -ItemType Directory -Force -Path $dir | Out-Null
+$dir = Join-Path $env:LOCALAPPDATA "Glyde"; New-Item -ItemType Directory -Force -Path $dir | Out-Null
 # Windows only notices a new lock screen picture when the file name changes, so use the date in the name.
 Get-ChildItem $dir -Filter "lockscreen-*.jpg" -ErrorAction SilentlyContinue | Remove-Item -ErrorAction SilentlyContinue
 $file = Join-Path $dir ("lockscreen-" + (Get-Date -Format "yyyy-MM-dd") + ".jpg")
-[WeekscapeLock]::Render($file, [Math]::Max(1920, $screen.Width), [Math]::Max(1080, $screen.Height), $pal[$Colour])
+[GlydeLock]::Render($file, [Math]::Max(1920, $screen.Width), [Math]::Max(1080, $screen.Height), $pal[$Colour])
 
 # Set it with the Windows lock screen API.
 [Windows.System.UserProfile.LockScreen, Windows.System.UserProfile, ContentType = WindowsRuntime] | Out-Null

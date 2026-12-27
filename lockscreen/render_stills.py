@@ -1,5 +1,5 @@
-# Weekscape. Designed and made by Arham Shah. © 2026 Arham Shah.
-# Weekscape lock screen stills: the waves and floating digits in each colour, at common screen sizes.
+# Glyde. Designed and made by Arham Shah. © 2026 Arham Shah.
+# Glyde lock screen stills: the waves and floating digits in each colour, at common screen sizes.
 import resvg_py, io, sys, json, random, pathlib
 from PIL import Image
 OUT=pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True,exist_ok=True)
@@ -36,6 +36,6 @@ for name,(W,H) in SIZES.items():
     for col,pal in PAL.items():
         if only and f"{name}-{col}" not in only: continue
         png=bytes(resvg_py.svg_to_bytes(svg_string=scene(W,H,pal)))
-        ex=Image.Exif(); ex[315]="Arham Shah"; ex[33432]="© 2026 Arham Shah. Weekscape, designed and made by Arham Shah."
-        Image.open(io.BytesIO(png)).convert("RGB").save(OUT/f"weekscape-lockscreen-{col}-{name}.jpg",quality=92,optimize=True,exif=ex)
+        ex=Image.Exif(); ex[315]="Arham Shah"; ex[33432]="© 2026 Arham Shah. Glyde, designed and made by Arham Shah."
+        Image.open(io.BytesIO(png)).convert("RGB").save(OUT/f"glyde-lockscreen-{col}-{name}.jpg",quality=92,optimize=True,exif=ex)
 print("done")

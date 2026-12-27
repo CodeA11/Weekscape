@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- Weekscape. Designed and made by Arham Shah. © 2026 Arham Shah. -->
+<!-- Glyde. Designed and made by Arham Shah. © 2026 Arham Shah. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="author" content="Arham Shah"><meta name="copyright" content="© 2026 Arham Shah"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Today's lock screen · Weekscape</title>
+<title>Today's lock screen · Glyde</title>
 <style>
 :root{color-scheme:dark}*{box-sizing:border-box;margin:0}
 body{background:#050506;color:#fff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Arial,sans-serif;padding:28px 18px 60px;display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -14,7 +14,7 @@ canvas{max-width:min(92vw,900px);max-height:62vh;border-radius:18px;box-shadow:0
 small{color:rgba(255,255,255,.5)}
 </style></head><body>
 <h1>Today's lock screen</h1>
-<p>Today's date in the Weekscape digits. Pick your device and colour, then save the picture and set it as your lock screen.</p>
+<p>Today's date in the Glyde digits. Pick your device and colour, then save the picture and set it as your lock screen.</p>
 <div class="row" id="devices"></div>
 <div class="row" id="colours"></div>
 <canvas id="c" aria-label="Lock screen preview"></canvas>
@@ -41,8 +41,8 @@ function draw(){const[W,H]=DEV[dev];cv.width=W;cv.height=H;waves(W,H);const pal=
  const g=x.createRadialGradient(W/2,H,0,W/2,H,Math.max(W,H)*.8);g.addColorStop(0,pal[1]+"29");g.addColorStop(1,pal[1]+"00");x.fillStyle=g;x.fillRect(0,0,W,H);
  const day=String(n.getDate()),h=u*(port?.5:.42),top=port?H*.5:H-h-H*.2;digits(day,W/2,top,h,pal);
  x.globalAlpha=.92;x.fillStyle="#fff";x.textAlign="center";x.font=`600 ${Math.round(u*.05)}px -apple-system,"Segoe UI",Inter,Arial,sans-serif`;
- x.fillText(n.toLocaleDateString(undefined,{weekday:"long"})+" · "+n.toLocaleDateString(undefined,{month:"long"}),W/2,top+h+u*.09);x.globalAlpha=1;x.globalAlpha=.28;x.font=`500 ${Math.round(u*.016)}px -apple-system,"Segoe UI",Inter,Arial,sans-serif`;x.fillText("Weekscape by Arham Shah",W/2,H-u*.04);x.globalAlpha=1;$("how").textContent=DEV[dev][2]}
+ x.fillText(n.toLocaleDateString(undefined,{weekday:"long"})+" · "+n.toLocaleDateString(undefined,{month:"long"}),W/2,top+h+u*.09);x.globalAlpha=1;x.globalAlpha=.28;x.font=`500 ${Math.round(u*.016)}px -apple-system,"Segoe UI",Inter,Arial,sans-serif`;x.fillText("Glyde by Arham Shah",W/2,H-u*.04);x.globalAlpha=1;$("how").textContent=DEV[dev][2]}
 chips($("devices"),Object.keys(DEV),()=>dev,v=>dev=v);chips($("colours"),Object.keys(PAL),()=>col,v=>col=v);
-$("save").onclick=()=>{cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`weekscape-${new Date().toISOString().slice(0,10)}-${col.toLowerCase()}-${dev.toLowerCase()}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/png")};
+$("save").onclick=()=>{cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=`glyde-${new Date().toISOString().slice(0,10)}-${col.toLowerCase()}-${dev.toLowerCase()}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},"image/png")};
 draw();
 </script></body></html>

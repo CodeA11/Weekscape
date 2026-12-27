@@ -1,23 +1,23 @@
-# The Weekscape app (installer)
+# The Glyde app (installer)
 
-One small app for Mac and Windows that installs the Weekscape parts.
+One small app for Mac and Windows that installs the Glyde parts.
 
 - The free lock screen installs straight away.
-- For the paid parts (desktop wallpaper, screen saver, widgets), **Buy** opens the Gumroad page. After buying, **I have a licence key** asks for the key from the Gumroad receipt and checks it with Gumroad. A key for the part itself or for the Weekscape set unlocks it.
+- For the paid parts (desktop wallpaper, screen saver, widgets), **Buy** opens the Gumroad page. After buying, **I have a licence key** asks for the key from the Gumroad receipt and checks it with Gumroad. A key for the part itself or for the Glyde set unlocks it.
 - Once unlocked, **Install** downloads the part from this repo's latest release and puts it in place.
 
 | | Mac (macOS 13 or later) | Windows 10 or 11 |
 |---|---|---|
-| Source | `macos/WeekscapeInstaller.swift` | `windows/WeekscapeInstaller.cs` |
+| Source | `macos/GlydeInstaller.swift` | `windows/GlydeInstaller.cs` |
 | Build | `RELEASE_BASE=... bash macos/build.sh` | `set RELEASE_BASE=...` then `windows\build.bat` |
-| Output | `Weekscape Installer.app`, `Weekscape-Installer-Mac.zip` | `WeekscapeInstaller.exe` |
+| Output | `Glyde-Installer-Mac.dmg` (open it and drag Glyde Installer to Applications) | `GlydeInstaller.exe` |
 
-`RELEASE_BASE` is where the app downloads parts from: `https://github.com/CodeA11/weekscape/releases/latest/download`. The `Release` workflow sets it.
+`RELEASE_BASE` is where the app downloads parts from: `https://github.com/CodeA11/glyde/releases/latest/download`. The `Release` workflow sets it.
 
 Where parts go:
 
-- Mac: lock screen → `Pictures/Weekscape Lock Screen`; screen saver → opened so macOS installs it; wallpaper → `/Applications/Weekscape.app`; widgets → `/Applications/Weekscape Widgets.app`.
-- Windows: lock screen → `Pictures\Weekscape Lock Screen` (and it offers today's date every morning); screen saver → `%LOCALAPPDATA%\Weekscape\screensaver`, then Screen saver settings opens with it chosen; widgets → `%LOCALAPPDATA%\Weekscape\widgets`, then they start. The desktop wallpaper is Mac only.
+- Mac: lock screen → `Pictures/Glyde Lock Screen`; screen saver → opened so macOS installs it; wallpaper → `/Applications/Glyde.app`; widgets → `/Applications/Glyde Widgets.app`.
+- Windows: lock screen → `Pictures\Glyde Lock Screen` (and it offers today's date every morning); screen saver → `%LOCALAPPDATA%\Glyde\screensaver`, then Screen saver settings opens with it chosen; widgets → `%LOCALAPPDATA%\Glyde\widgets`, then they start. The desktop wallpaper is Mac only.
 
 ## Before launch
 
@@ -31,4 +31,4 @@ Where parts go:
 
 ---
 
-Weekscape. Designed and made by Arham Shah. © 2026 Arham Shah.
+Glyde. Designed and made by Arham Shah. © 2026 Arham Shah.

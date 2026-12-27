@@ -1,18 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Weekscape. Designed and made by Arham Shah. © 2026 Arham Shah. -->
+<!-- Glyde. Designed and made by Arham Shah. © 2026 Arham Shah. -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>CFBundleName</key><string>Weekscape Installer</string>
-	<key>CFBundleDisplayName</key><string>Weekscape Installer</string>
-	<key>CFBundleIdentifier</key><string>com.weekscape.installer</string>
-	<key>CFBundleExecutable</key><string>WeekscapeInstaller</string>
+	<key>CFBundleName</key><string>Glyde Installer</string>
+	<key>CFBundleDisplayName</key><string>Glyde Installer</string>
+	<key>CFBundleIdentifier</key><string>com.glyde.installer</string>
+	<key>CFBundleExecutable</key><string>GlydeInstaller</string>
 	<key>CFBundlePackageType</key><string>APPL</string>
 	<key>CFBundleShortVersionString</key><string>1.0</string>
 	<key>CFBundleVersion</key><string>1</string>
 	<key>LSMinimumSystemVersion</key><string>13.0</string>
 	<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
 	<key>NSHighResolutionCapable</key><true/>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
 	<key>NSHumanReadableCopyright</key><string>© 2026 Arham Shah. Designed and made by Arham Shah.</string>
 </dict>
 </plist>

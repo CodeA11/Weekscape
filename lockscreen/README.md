@@ -1,10 +1,10 @@
-# Weekscape lock screen (free)
+# Glyde lock screen (free)
 
-Lock screen pictures in the Weekscape waves and digits, designed and made by Arham Shah.
+Lock screen pictures in the Glyde waves and digits, designed and made by Arham Shah.
 
 ## The pictures
 
-`images/` has 48 pictures: 12 screen sizes in Grey, Candy, Ocean and Sunset. File names say the colour, device and size, for example `weekscape-lockscreen-ocean-iphone-1179x2556.jpg`.
+`images/` has 48 pictures: 12 screen sizes in Grey, Candy, Ocean and Sunset. File names say the colour, device and size, for example `glyde-lockscreen-ocean-iphone-1179x2556.jpg`.
 
 | Device | Sizes |
 |---|---|
@@ -19,7 +19,7 @@ Lock screen pictures in the Weekscape waves and digits, designed and made by Arh
 
 ## Today's date
 
-- `today.html` draws today's date in the Weekscape digits for iPhone, iPad, Mac or Windows. Open it in any browser, pick the device and colour, and save the picture. Nothing is uploaded.
+- `today.html` draws today's date in the Glyde digits for iPhone, iPad, Mac or Windows. Open it in any browser, pick the device and colour, and save the picture. Nothing is uploaded.
 - `set-windows-lockscreen.ps1` sets today's date as the Windows lock screen. Run it once with
   `powershell -ExecutionPolicy Bypass -File set-windows-lockscreen.ps1 -Colour Ocean`,
   or add `-Install` to update it every day at midnight and when you sign in. `-Uninstall` stops the daily update.
@@ -35,4 +35,4 @@ Lock screen pictures in the Weekscape waves and digits, designed and made by Arh
 
 ---
 
-Weekscape. Designed and made by Arham Shah. © 2026 Arham Shah.
+Glyde. Designed and made by Arham Shah. © 2026 Arham Shah.
