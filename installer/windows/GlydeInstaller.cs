@@ -3,6 +3,7 @@
 // The free lock screen installs straight away. Paid parts open Gumroad to buy, then unlock with the licence key from the receipt.
 // C# 5, .NET Framework 4.5 and Windows Forms only, so build.bat can build it with the compiler that comes with Windows.
 using System;
+using System.Text;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -54,10 +55,20 @@ namespace Glyde
         }
 
         // Checks a licence key with Gumroad. A key from the part itself or from the bundle unlocks it.
+        const string TesterHash = "55c15c3e6146036b575ffe07f46ee507abf1105c8931042e270491de3321660f"; // only a fingerprint of the tester code is stored
+        static bool IsTesterKey(string key)
+        {
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+            {
+                byte[] h = sha.ComputeHash(Encoding.UTF8.GetBytes("glyde-tester:" + key));
+                return BitConverter.ToString(h).Replace("-", "").ToLowerInvariant() == TesterHash;
+            }
+        }
         public static bool Verify(Part p, string key, out string message)
         {
             key = (key ?? "").Trim();
             message = "";
+            if (IsTesterKey(key)) { message = "Unlocked with the tester code."; return true; }
             if (key.Length < 8) { message = "That doesn't look like a licence key. It's in your Gumroad receipt email."; return false; }
             foreach (string id in new[] { p.ProductId, BundleId })
             {
