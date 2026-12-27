@@ -1,7 +1,8 @@
 # Glyde. Designed and made by Arham Shah. © 2026 Arham Shah.
-# When a release is published, this builds the Glyde Installer for Mac and Windows and packs the free lock screen,
+# When a release is published, this builds the free Glyde Installer for Mac and Windows and packs the free lock screen,
 # and attaches all three to the release. The website's download buttons point at these files.
-# The paid parts are attached to the same release by the private glyde-pro repo's Build workflow.
+# The free installer packs only the lock screen. Paid parts are never attached here: the full installer,
+# with the paid parts packed inside, is built privately and sold on Gumroad.
 name: Release
 
 on:
@@ -11,9 +12,6 @@ on:
 
 permissions:
   contents: write
-
-env:
-  RELEASE_BASE: https://github.com/${{ github.repository }}/releases/latest/download
 
 jobs:
   lockscreen:

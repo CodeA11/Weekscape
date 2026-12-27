@@ -1,6 +1,10 @@
 // Glyde. Designed and made by Arham Shah. © 2026 Arham Shah.
 // The Glyde app for Mac: one download that installs the parts you want (macOS 13 or later).
-// The free lock screen installs straight away. Paid parts open Gumroad to buy, then unlock with the licence key from the receipt.
+// The free lock screen installs straight away. Paid parts open Gumroad to buy.
+// Two editions come from this one file. The free edition (built by default, and on GitHub) packs only the lock screen.
+// The full edition (EDITION=full bash build.sh, which compiles with -D FULL) packs the paid parts inside the app too,
+// each unlocked by its Gumroad licence key. It is the download buyers and testers get from Gumroad, never put on GitHub.
+// Nothing is downloaded: every part sits in the app's Contents/Resources/parts folder.
 import SwiftUI
 import CryptoKit
 import AppKit
@@ -12,8 +16,11 @@ struct Part: Identifiable {
 }
 
 enum Store {
-    // Where the files come from. The release workflow fills this in with the public repo's latest release.
-    static let releaseBase = "__RELEASE_BASE__"
+    #if FULL
+    static let full = true
+    #else
+    static let full = false
+    #endif
     static let bundleId = "IpR4QEc0j_qnilRMOaRMuQ=="
     static let bundleURL = URL(string: "https://arhamster710.gumroad.com/l/vcdhb")!
     static let parts: [Part] = [
@@ -26,8 +33,10 @@ enum Store {
         Part(id: "lockscreen", name: "Lock screen", blurb: "48 pictures in four colours, and today's date every morning.", price: "Free",
              gumroad: "https://arhamster710.gumroad.com/l/lgtktx", productId: "QLbH87CXHcS3YvDZgEKMPQ==", zip: "Glyde-Lockscreen.zip", picture: "lockscreen", free: true, platforms: "Mac, Windows, iPhone and iPad"),
     ]
-    static var ready: Bool { releaseBase.hasPrefix("https://") }
-    static func url(_ file: String) -> URL? { URL(string: releaseBase.trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/" + file) }
+    /// The part's zip, packed inside the app.
+    static func packed(_ p: Part) -> URL? {
+        Bundle.main.url(forResource: (p.zip as NSString).deletingPathExtension, withExtension: "zip", subdirectory: "parts")
+    }
 
     static func savedKey(_ part: String) -> String? { UserDefaults.standard.string(forKey: "licence." + part) }
     static func saveKey(_ part: String, _ key: String) { UserDefaults.standard.set(key, forKey: "licence." + part) }
@@ -88,7 +97,7 @@ enum Installer {
         t.executableURL = URL(fileURLWithPath: "/usr/bin/ditto")
         t.arguments = ["-x", "-k", zip.path, dir.path]
         try t.run(); t.waitUntilExit()
-        if t.terminationStatus != 0 { throw NSError(domain: "Glyde", code: 1, userInfo: [NSLocalizedDescriptionKey: "The download couldn't be opened."]) }
+        if t.terminationStatus != 0 { throw NSError(domain: "Glyde", code: 1, userInfo: [NSLocalizedDescriptionKey: "The part couldn't be opened."]) }
     }
 
     static func find(_ ext: String, in dir: URL) -> URL? {
@@ -97,16 +106,13 @@ enum Installer {
         return nil
     }
 
-    /// Downloads the part's zip and puts it in place, then opens it.
+    /// Unpacks the part's zip from inside the app, puts it in place, then opens it.
     static func install(_ p: Part) async throws {
-        guard let src = Store.url(p.zip) else { throw NSError(domain: "Glyde", code: 2) }
-        let (tmp, resp) = try await URLSession.shared.download(from: src)
-        if let h = resp as? HTTPURLResponse, h.statusCode != 200 {
-            throw NSError(domain: "Glyde", code: h.statusCode, userInfo: [NSLocalizedDescriptionKey: "The file isn't available yet (error \(h.statusCode))."])
+        guard let src = Store.packed(p) else {
+            throw NSError(domain: "Glyde", code: 2, userInfo: [NSLocalizedDescriptionKey: "This part isn't packed in this copy of Glyde."])
         }
         let dir = folder(p)
-        try unzip(tmp, to: dir)
-        try? fm.removeItem(at: tmp)
+        try unzip(src, to: dir)
         switch p.id {
         case "screensaver":
             if let saver = find("saver", in: dir) { NSWorkspace.shared.open(saver) } // macOS asks whether to install it
@@ -131,7 +137,6 @@ final class Model: ObservableObject {
     func unlocked(_ p: Part) -> Bool { p.free || Store.savedKey(p.id) != nil }
 
     func install(_ p: Part) {
-        guard Store.ready else { notes[p.id] = "Downloads open when Glyde launches."; return }
         busy = p.id; notes[p.id] = nil
         Task {
             do { try await Installer.install(p); notes[p.id] = "Installed." }
@@ -258,14 +263,18 @@ struct CardView: View {
         let _ = model.tick
         if model.busy == part.id {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Downloading…").font(.system(size: 13)).foregroundStyle(.white.opacity(0.62))
+                Text("Installing…").font(.system(size: 13)).foregroundStyle(.white.opacity(0.62))
                 ProgressView().progressViewStyle(.linear).tint(colors[0])
             }.frame(height: 40)
         } else {
             VStack(alignment: .leading, spacing: 8) {
                 if let n = model.notes[part.id] { Text(n).font(.system(size: 13)).foregroundStyle(.white.opacity(0.62)) }
                 HStack(spacing: 12) {
-                    if model.unlocked(part) {
+                    if !Store.full && !part.free {
+                        // The free edition has no paid parts inside. Buying sends the full app with the Gumroad receipt.
+                        Button("Buy · \(part.price)") { NSWorkspace.shared.open(URL(string: part.gumroad)!) }.buttonStyle(Pill(colors: colors))
+                        Text("Full app comes with your receipt.").font(.system(size: 13)).foregroundStyle(.white.opacity(0.62))
+                    } else if model.unlocked(part) {
                         Button(Installer.installed(part) ? "Install again" : "Install") { model.install(part) }.buttonStyle(Pill(colors: colors))
                         if Installer.installed(part) && part.id == "lockscreen" {
                             Button("Open pictures") { NSWorkspace.shared.open(Installer.folder(part)) }.buttonStyle(Pill(colors: colors, primary: false))

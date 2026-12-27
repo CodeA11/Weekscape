@@ -1,6 +1,10 @@
 ﻿// Glyde. Designed and made by Arham Shah. © 2026 Arham Shah.
 // The Glyde app for Windows: one download that installs the parts you want.
-// The free lock screen installs straight away. Paid parts open Gumroad to buy, then unlock with the licence key from the receipt.
+// The free lock screen installs straight away. Paid parts open Gumroad to buy.
+// Two editions come from this one file. The free edition (built by default, and on GitHub) packs only the lock screen.
+// The full edition (build.bat with EDITION=full) packs the paid parts inside the app too, each unlocked by its Gumroad
+// licence key. It is the download buyers and testers get from Gumroad, and is never put on GitHub.
+// Nothing is downloaded: every part is packed inside the app.
 // C# 5, .NET Framework 4.5 and Windows Forms only, so build.bat can build it with the compiler that comes with Windows.
 using System;
 using System.Text;
@@ -33,8 +37,11 @@ namespace Glyde
 
     public static class Store
     {
-        // Where the files come from. The release workflow fills this in with the public repo's latest release.
-        public const string ReleaseBase = "__RELEASE_BASE__";
+#if FULL
+        public static readonly bool Full = true;
+#else
+        public static readonly bool Full = false;
+#endif
         public const string BundleId = "IpR4QEc0j_qnilRMOaRMuQ==";
         public const string BundleUrl = "https://arhamster710.gumroad.com/l/vcdhb";
         public static readonly Part[] Parts = {
@@ -103,8 +110,12 @@ namespace Glyde
             return Regex.IsMatch(body, "\"(refunded|chargebacked|disputed)\"\\s*:\\s*true") ? -1 : 1;
         }
 
-        public static string Url(string file) { return ReleaseBase.TrimEnd('/') + "/" + file; }
-        public static bool Ready { get { return ReleaseBase.StartsWith("https://"); } }
+        // The part's zip, packed inside the app as a resource named part-<key>.zip.
+        public static Stream Packed(Part p)
+        {
+            if (p.WindowsZip == null) return null;
+            return Assembly.GetExecutingAssembly().GetManifestResourceStream("part-" + p.Key + ".zip");
+        }
     }
 
     // ---------- Drawing helpers: waves, glass, pills and the wallpaper's digits ----------
@@ -388,11 +399,18 @@ namespace Glyde
                 if (s.Progress > 0)
                     using (GraphicsPath fp = Look.Round(new RectangleF(bar.X, bar.Y, Math.Max(8, bar.Width * s.Progress / 100f), bar.Height), 4))
                     using (LinearGradientBrush fb = new LinearGradientBrush(new PointF(bar.X, 0), new PointF(bar.Right + 1, 0), s.A, s.B)) g.FillPath(fb, fp);
-                Look.Text(g, "Downloading… " + s.Progress + "%", 13, false, Look.Dim, new RectangleF(x, by - 12, 300, 20), StringAlignment.Near);
+                Look.Text(g, "Installing… " + s.Progress + "%", 13, false, Look.Dim, new RectangleF(x, by - 12, 300, 20), StringAlignment.Near);
                 return;
             }
             if (s.Note.Length > 0) Look.Text(g, s.Note, 13, false, Look.Dim, new RectangleF(x, by - 26, r.Width - 48, 20), StringAlignment.Near);
             if (s.Part.MacOnly) { Button(g, new RectangleF(x, by, 150, 42), "Mac only", s, false, false, null); Look.Text(g, "Install it with the Glyde app for Mac.", 13, false, Look.Dim, new RectangleF(x + 166, by + 11, 300, 20), StringAlignment.Near); return; }
+            if (!Store.Full && !s.Part.Free)
+            {
+                // The free edition has no paid parts inside. Buying sends the full app with the Gumroad receipt.
+                Button(g, new RectangleF(x, by, 150, 42), "Buy · " + s.Part.Price, s, true, true, delegate { Open(s.Part.Gumroad); });
+                Look.Text(g, "Full app comes with your receipt.", 13, false, Look.Dim, new RectangleF(x + 166, by + 11, r.Width - 214, 20), StringAlignment.Near);
+                return;
+            }
             if (!s.Unlocked)
             {
                 Button(g, new RectangleF(x, by, 150, 42), "Buy · " + s.Part.Price, s, true, true, delegate { Open(s.Part.Gumroad); });
@@ -418,21 +436,19 @@ namespace Glyde
         // ---------- Installing ----------
         public void Install(Slot s)
         {
-            if (!Store.Ready) { s.Note = "Downloads open when Glyde launches."; Invalidate(); return; }
             string tmp = Path.Combine(Path.GetTempPath(), "glyde-" + Guid.NewGuid().ToString("N") + ".zip");
-            s.Progress = 0; s.Note = ""; Invalidate();
-            ServicePointManager.SecurityProtocol = (SecurityProtocolType)3072;
-            WebClient w = new WebClient();
-            w.DownloadProgressChanged += (o, e) => { s.Progress = Math.Max(0, Math.Min(100, e.ProgressPercentage)); Invalidate(); };
-            w.DownloadFileCompleted += (o, e) =>
+            try
             {
-                w.Dispose(); s.Progress = -1;
-                if (e.Error != null) { s.Note = "The download didn't finish. Check your connection and try again."; Invalidate(); return; }
-                try { Unpack(s, tmp); s.Note = "Installed."; Invalidate(); Extra(s); }
-                catch (Exception ex) { s.Note = "Couldn't install: " + ex.Message; }
-                finally { try { File.Delete(tmp); } catch (Exception) { } Invalidate(); }
-            };
-            w.DownloadFileAsync(new Uri(Store.Url(s.Part.WindowsZip)), tmp);
+                using (Stream src = Store.Packed(s.Part))
+                {
+                    if (src == null) { s.Note = "This part isn't packed in this copy of Glyde."; Invalidate(); return; }
+                    s.Note = "Installing…"; Invalidate(); Update();
+                    using (FileStream f = File.Create(tmp)) src.CopyTo(f);
+                }
+                Unpack(s, tmp); s.Note = "Installed."; Invalidate(); Extra(s);
+            }
+            catch (Exception ex) { s.Note = "Couldn't install: " + ex.Message; }
+            finally { try { File.Delete(tmp); } catch (Exception) { } Invalidate(); }
         }
 
         public static void Unpack(Slot s, string zip)

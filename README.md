@@ -33,10 +33,10 @@ Near the bottom of `docs/index.html`:
 
 Publish a release (for example v1.0.0). The `Release` workflow then attaches:
 
-- `Glyde-Installer-Mac.dmg` and `Glyde-Installer-Windows.zip` – the Glyde app, which the site's main Download button points to.
+- `Glyde-Installer-Mac.dmg` and `Glyde-Installer-Windows.zip` – the free Glyde app (lock screen packed inside), which the site's main Download button points to.
 - `Glyde-Lockscreen.zip` – the free lock screen.
 
-The private `glyde-pro` repo's Build workflow attaches the paid parts to the same release (`Glyde-Clock-Mac.zip`, `Glyde-Clock-Windows.zip`, `Glyde-Widgets-Windows.zip`), once its `PUBLIC_REPO` and `PUBLIC_REPO_TOKEN` secrets are set. Add `Glyde-Mac.zip` (desktop wallpaper) and `Glyde-Widgets-Mac.zip` (signed Mac widgets) to the release by hand. Until a release exists, the site's download buttons lead to a "not found" page.
+Paid parts never go in a release here. The free Glyde app packs only the lock screen; the full app, with the paid parts packed inside, is built privately and delivered through Gumroad. Until a release exists, the site's download buttons lead to a "not found" page.
 
 ## Licence
 
